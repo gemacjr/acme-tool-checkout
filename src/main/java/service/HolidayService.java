@@ -22,15 +22,15 @@ public class HolidayService {
     }
 
     public Set<LocalDate> getObservedHolidays(int year) {
-        Set<LocalDate> holidays = new HashSet<>();
+        final Set<LocalDate> holidays = new HashSet<>();
         holidays.add(getObservedIndependenceDay(year));
         holidays.add(getLaborDay(year));
         return holidays;
     }
 
     private LocalDate getObservedIndependenceDay(int year) {
-        LocalDate independenceDay = LocalDate.of(year, Month.JULY, 4);
-        DayOfWeek dayOfWeek = independenceDay.getDayOfWeek();
+        final LocalDate independenceDay = LocalDate.of(year, Month.JULY, 4);
+        final DayOfWeek dayOfWeek = independenceDay.getDayOfWeek();
 
         return switch (dayOfWeek) {
             case SATURDAY -> independenceDay.minusDays(1); // Friday

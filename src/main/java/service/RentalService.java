@@ -27,22 +27,22 @@ public class RentalService {
         validateDiscountPercent(discountPercent);
 
 
-        Tool tool = toolInventory.getTool(toolCode)
+        final Tool tool = toolInventory.getTool(toolCode)
                 .orElseThrow(() -> new IllegalArgumentException("Tool code not found: " + toolCode));
 
-        LocalDate dueDate = checkoutDate.plusDays(rentalDays);
+        final LocalDate dueDate = checkoutDate.plusDays(rentalDays);
 
-        int chargeDays = calculateChargeDays(tool.toolType(), checkoutDate, rentalDays);
+        final int chargeDays = calculateChargeDays(tool.toolType(), checkoutDate, rentalDays);
 
-        BigDecimal dailyCharge = tool.toolType().getDailyCharge();
-        BigDecimal preDiscountCharge = dailyCharge.multiply(BigDecimal.valueOf(chargeDays))
+        final BigDecimal dailyCharge = tool.toolType().getDailyCharge();
+        final BigDecimal preDiscountCharge = dailyCharge.multiply(BigDecimal.valueOf(chargeDays))
                 .setScale(2, RoundingMode.HALF_UP);
 
-        BigDecimal discountAmount = preDiscountCharge
+        final BigDecimal discountAmount = preDiscountCharge
                 .multiply(BigDecimal.valueOf(discountPercent))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
 
-        BigDecimal finalCharge = preDiscountCharge.subtract(discountAmount);
+        final BigDecimal finalCharge = preDiscountCharge.subtract(discountAmount);
 
         return new RentalAgreement(
                 tool.toolCode(),
@@ -75,7 +75,7 @@ public class RentalService {
     private int calculateChargeDays(ToolType toolType, LocalDate checkoutDate, int rentalDays) {
         int chargeDays = 0;
         LocalDate currentDate = checkoutDate.plusDays(1); // Start from day after checkout
-        LocalDate dueDate = checkoutDate.plusDays(rentalDays);
+        final LocalDate dueDate = checkoutDate.plusDays(rentalDays);
 
         while (!currentDate.isAfter(dueDate)) {
             if (isChargeableDay(toolType, currentDate)) {
@@ -88,8 +88,8 @@ public class RentalService {
     }
 
     private boolean isChargeableDay(ToolType toolType, LocalDate date) {
-        boolean isWeekend = isWeekend(date);
-        boolean isHoliday = holidayService.isObservedHoliday(date);
+        final boolean isWeekend = isWeekend(date);
+        final boolean isHoliday = holidayService.isObservedHoliday(date);
 
 
         if (isHoliday) {
@@ -104,7 +104,7 @@ public class RentalService {
     }
 
     private boolean isWeekend(LocalDate date) {
-        DayOfWeek dayOfWeek = date.getDayOfWeek();
+        final DayOfWeek dayOfWeek = date.getDayOfWeek();
         return dayOfWeek == DayOfWeek.SATURDAY || dayOfWeek == DayOfWeek.SUNDAY;
     }
 }
